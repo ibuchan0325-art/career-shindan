@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自己分析診断 | マンちゃん × PORT転職サポートチーム</title>
+<meta name="description" content="元人事・元面接官チームが設計した転職向け自己分析診断。あなたの強み・価値観・キャリア志向を8問で診断します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#111;
+  --white:#fff;
+  --gray-50:#f7f7f5;
+  --gray-100:#ebebea;
+  --gray-300:#c8c8c6;
+  --gray-500:#888884;
+  --gray-700:#444441;
+  --green:#0f6e56;
+  --green-light:#e1f5ee;
+  --accent:#1d9e75;
+  --radius:12px;
+  --radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  color:var(--black);
+  background:var(--gray-50);
+  min-height:100vh;
+}
+
+/* ── HERO ── */
+.hero{
+  background:var(--black);
+  color:var(--white);
+  padding:4rem 1.5rem 3rem;
+  text-align:center;
+}
+.hero-badge{
+  display:inline-block;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.08em;
+  padding:4px 14px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:100px;
+  margin-bottom:1.5rem;
+  color:rgba(255,255,255,.7);
+}
+.hero h1{
+  font-size:clamp(24px,5vw,40px);
+  font-weight:700;
+  line-height:1.25;
+  margin-bottom:1rem;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--accent);
+}
+.hero-sub{
+  font-size:15px;
+  color:rgba(255,255,255,.6);
+  max-width:480px;
+  margin:0 auto 2rem;
+}
+.hero-meta{
+  display:flex;
+  justify-content:center;
+  gap:2rem;
+  flex-wrap:wrap;
+}
+.hero-meta-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  color:rgba(255,255,255,.55);
+}
+.hero-meta-dot{
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--accent);
+  flex-shrink:0;
+}
+
+/* ── CARD ── */
+.card-wrap{
+  max-width:560px;
+  margin:0 auto;
+  padding:1.5rem 1rem 4rem;
+}
+.card{
+  background:var(--white);
+  border-radius:var(--radius);
+  border:1px solid var(--gray-100);
+  padding:2rem;
+  margin-bottom:1rem;
+}
+
+/* ── PROGRESS ── */
+.progress-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:.75rem;
+}
+.progress-label{font-size:13px;color:var(--gray-500)}
+.progress-count{font-size:13px;font-weight:500;color:var(--black)}
+.progress-track{
+  height:3px;
+  background:var(--gray-100);
+  border-radius:2px;
+  margin-bottom:2rem;
+}
+.progress-fill{
+  height:100%;
+  border-radius:2px;
+  background:var(--black);
+  transition:width .4s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── QUESTION ── */
+.q-category{
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.1em;
+  color:var(--accent);
+  text-transform:uppercase;
+  margin-bottom:.5rem;
+}
+.q-text{
+  font-size:20px;
+  font-weight:700;
+  line-height:1.4;
+  margin-bottom:1.75rem;
+  color:var(--black);
+}
+.choices{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.choice{
+  display:block;
+  width:100%;
+  padding:14px 18px;
+  border:1.5px solid var(--gray-100);
+  border-radius:var(--radius-sm);
+  background:var(--white);
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:15px;
+  color:var(--black);
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .15s, background .15s;
+  line-height:1.5;
+}
+.choice:hover{
+  border-color:var(--gray-300);
+  background:var(--gray-50);
+}
+.choice.selected{
+  border-color:var(--black);
+  background:var(--gray-50);
+}
+.choice.selected::before{
+  content:'✓ ';
+  font-weight:700;
+  color:var(--accent);
+}
+
+/* ── NAV ── */
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:1.5rem;
+  gap:1rem;
+}
+.btn{
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:14px;
+  font-weight:500;
+  padding:11px 22px;
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  transition:opacity .15s, transform .1s;
+  border:1.5px solid var(--gray-100);
+  background:transparent;
+  color:var(--gray-700);
+}
+.btn:hover{background:var(--gray-50);border-color:var(--gray-300)}
+.btn:disabled{opacity:.3;cursor:default}
+.btn-primary{
+  background:var(--black);
+  color:var(--white);
+  border-color:var(--black);
+  flex:1;
+  text-align:center;
+}
+.btn-primary:hover{opacity:.85;background:var(--black)}
+.btn-primary:disabled{opacity:.3}
+.btn-line{
+  background:#06C755;
+  color:var(--white);
+  border-color:#06C755;
+  width:100%;
+  text-align:center;
+  font-size:15px;
+  padding:14px;
+  display:block;
+  text-decoration:none;
+  border-radius:var(--radius-sm);
+  margin-top:.75rem;
+}
+.btn-line:hover{opacity:.88}
+.btn-outline{
+  width:100%;
+  text-align:center;
+  font-size:14px;
+  display:block;
+  margin-top:.75rem;
+  padding:12px;
+  border-radius:var(--radius-sm);
+  border:1.5px solid var(--gray-100);
+  background:transparent;
+  color:var(--gray-700);
+  cursor:pointer;
+  font-family:'Noto Sans JP',sans-serif;
+  font-weight:500;
+}
+.btn-outline:hover{background:var(--gray-50);border-color:var(--gray-300)}
+
+/* ── RESULT ── */
+.result-eyebrow{
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.1em;
+  color:var(--accent);
+  text-transform:uppercase;
+  margin-bottom:.5rem;
+}
+.result-type{
+  font-size:28px;
+  font-weight:700;
+  color:var(--black);
+  line-height:1.2;
+  margin-bottom:.75rem;
+}
+.result-desc{
+  font-size:15px;
+  color:var(--gray-700);
+  line-height:1.75;
+  margin-bottom:1.5rem;
+  padding-bottom:1.5rem;
+  border-bottom:1px solid var(--gray-100);
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+.tag{
+  font-size:12px;
+  font-weight:500;
+  padding:4px 12px;
+  border-radius:100px;
+  background:var(--green-light);
+  color:var(--green);
+}
+.section-label{
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.1em;
+  color:var(--gray-500);
+  text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.bar-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+.bar-label{font-size:13px;color:var(--gray-700);width:56px;flex-shrink:0}
+.bar-track{flex:1;height:5px;background:var(--gray-100);border-radius:3px}
+.bar-fill{height:100%;border-radius:3px;background:var(--black);transition:width .8s cubic-bezier(.4,0,.2,1)}
+.bar-pct{font-size:13px;color:var(--gray-500);width:36px;text-align:right;flex-shrink:0}
+.divider{border:none;border-top:1px solid var(--gray-100);margin:1.5rem 0}
+.advice-item{
+  padding:1rem 0;
+  border-bottom:1px solid var(--gray-100);
+}
+.advice-item:last-child{border-bottom:none;padding-bottom:0}
+.advice-title{font-size:14px;font-weight:700;color:var(--black);margin-bottom:4px}
+.advice-body{font-size:14px;color:var(--gray-700);line-height:1.65}
+.cta-card{
+  background:var(--black);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  text-align:center;
+  color:var(--white);
+}
+.cta-card h3{font-size:17px;font-weight:700;margin-bottom:.5rem}
+.cta-card p{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:1.25rem;line-height:1.6}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;
+  padding:2rem 1rem;
+  font-size:12px;
+  color:var(--gray-500);
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="hero-badge">PORT転職サポートチーム 監修</p>
+  <h1>あなたの強みを<br><em>8問</em>で診断する</h1>
+  <p class="hero-sub">元人事・元面接官チームが設計した転職向け自己分析。強み・価値観・キャリア志向を分析します。</p>
+  <div class="hero-meta">
+    <span class="hero-meta-item"><span class="hero-meta-dot"></span>所要時間 約2分</span>
+    <span class="hero-meta-item"><span class="hero-meta-dot"></span>全8問</span>
+    <span class="hero-meta-item"><span class="hero-meta-dot"></span>4タイプ診断</span>
+  </div>
+</header>
+
+<main class="card-wrap">
+  <div class="card" id="app"></div>
+
+  <div id="cta-block" style="display:none">
+    <div class="cta-card">
+      <h3>もっと詳しく相談したいですか？</h3>
+      <p>PORT転職サポートチーム（全員元人事）が<br>無料で個別相談を受け付けています。</p>
+      <a href="https://lin.ee/XXXXXXX" class="btn-line" target="_blank" rel="noopener">
+        ▶ LINEで無料相談する
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  &copy; PORT転職サポートチーム ／ マンちゃん | 面接官が教える転職メソッド
+</footer>
+
+<script>
+const CAT_LABELS={strength:"あなたの強み",value:"大切にしていること",career:"キャリア志向",work:"働き方のスタイル"};
+
+const qs=[
+  {id:"q1",cat:"strength",text:"仕事で最も得意なことは？",choices:[
+    {label:"人と話す・説得・交渉する",v:"people"},
+    {label:"データを分析・整理する",v:"logical"},
+    {label:"アイデアを生み出す・企画する",v:"creative"},
+    {label:"計画を立てて実行・管理する",v:"exec"}
+  ]},
+  {id:"q2",cat:"strength",text:"周りからよく褒められることは？",choices:[
+    {label:"コミュニケーション力・人当たりの良さ",v:"people"},
+    {label:"正確さ・細かいところへの気配り",v:"logical"},
+    {label:"発想力・新しい視点",v:"creative"},
+    {label:"推進力・やり遂げる力",v:"exec"}
+  ]},
+  {id:"q3",cat:"value",text:"仕事で最も大切にしたいことは？",choices:[
+    {label:"人の役に立つ・感謝される",v:"help"},
+    {label:"専門性を高める・スキルアップ",v:"growth"},
+    {label:"安定・ワークライフバランス",v:"stable"},
+    {label:"成果・収入・社会的評価",v:"achieve"}
+  ]},
+  {id:"q4",cat:"value",text:"理想の職場環境は？",choices:[
+    {label:"チームワーク重視・人と協力できる",v:"help"},
+    {label:"学習機会が多い・成長できる",v:"growth"},
+    {label:"残業少なめ・安定している",v:"stable"},
+    {label:"裁量が大きく・結果で評価される",v:"achieve"}
+  ]},
+  {id:"q5",cat:"career",text:"転職でいちばん変えたいことは？",choices:[
+    {label:"人間関係・職場の雰囲気",v:"env"},
+    {label:"仕事内容・やりがい",v:"content"},
+    {label:"給与・待遇",v:"salary"},
+    {label:"将来性・キャリアパス",v:"future"}
+  ]},
+  {id:"q6",cat:"career",text:"5年後、どうなっていたいですか？",choices:[
+    {label:"信頼される専門家・エキスパート",v:"content"},
+    {label:"マネージャー・チームのリーダー",v:"env"},
+    {label:"収入を大幅に上げている",v:"salary"},
+    {label:"新しい分野・業界でチャレンジ中",v:"future"}
+  ]},
+  {id:"q7",cat:"work",text:"どんな仕事スタイルが合っていますか？",choices:[
+    {label:"人と関わりながらチームで進める",v:"team"},
+    {label:"一人でじっくり集中して取り組む",v:"solo"},
+    {label:"指示をもらいながら確実にこなす",v:"follow"},
+    {label:"自分で判断して動ける裁量がほしい",v:"lead"}
+  ]},
+  {id:"q8",cat:"work",text:"仕事でいちばんやりがいを感じる瞬間は？",choices:[
+    {label:"誰かに感謝されたとき",v:"team"},
+    {label:"難しい課題を自分で解決したとき",v:"solo"},
+    {label:"ミスなく正確にやり遂げたとき",v:"follow"},
+    {label:"自分の判断が成功したとき",v:"lead"}
+  ]}
+];
+
+const TYPES={
+  "人あたり型リーダー":{
+    keys:["people","help","env","team"],
+    desc:"人と関わることが強みで、チームの潤滑油的な存在です。相手の気持ちを汲み取る力があり、人材・営業・カスタマーサポート領域で力を発揮します。「感謝される瞬間」が最大のモチベーションになるタイプです。",
+    tags:["対人力が高い","チームで輝く","共感力","営業・人材向き"],
+    bars:[{label:"対人力",v:90},{label:"論理力",v:50},{label:"創造力",v:60},{label:"実行力",v:70}],
+    advice:[
+      {title:"自己PRのポイント",body:"「チームの雰囲気を良くした経験」「調整力で成果が出た具体的な事例」を数字や状況とともに準備しましょう。"},
+      {title:"向いている職種",body:"人材コーディネーター、営業、カスタマーサクセス、HR・採用担当、接客・サービス系"},
+      {title:"面接での一言",body:"「人の話を聞き、信頼関係を築くことが自分の最大の強みです」"}
+    ]
+  },
+  "論理型スペシャリスト":{
+    keys:["logical","growth","content","solo"],
+    desc:"データや事実をもとに冷静に判断できる分析型です。専門知識を深めることに喜びを感じ、IT・マーケティング・経理・企画など専門職で本領を発揮します。「難しい課題を自力で解いた瞬間」が最高の達成感になります。",
+    tags:["分析力","専門志向","正確さ","IT・企画向き"],
+    bars:[{label:"対人力",v:55},{label:"論理力",v:92},{label:"創造力",v:65},{label:"実行力",v:72}],
+    advice:[
+      {title:"自己PRのポイント",body:"「数字で示せた成果」「課題を分析して解決したプロセス」を具体的なエピソードで伝えましょう。"},
+      {title:"向いている職種",body:"データアナリスト、ITエンジニア、マーケター、経営企画、経理・財務"},
+      {title:"面接での一言",body:"「論理的に課題を分解し、データをもとに最適解を導くことが得意です」"}
+    ]
+  },
+  "クリエイティブ型プランナー":{
+    keys:["creative","achieve","future","lead"],
+    desc:"新しいアイデアや視点で物事を切り開くタイプです。前例のないことにも挑戦できる発想力と行動力が武器で、広告・企画・スタートアップ環境で特に輝きます。「自分の判断が形になる瞬間」が一番の喜びです。",
+    tags:["発想力","チャレンジ精神","裁量志向","企画・広告向き"],
+    bars:[{label:"対人力",v:68},{label:"論理力",v:60},{label:"創造力",v:93},{label:"実行力",v:65}],
+    advice:[
+      {title:"自己PRのポイント",body:"「ゼロから立ち上げた経験」「アイデアが実際に形になったエピソード」を持ちネタにしましょう。"},
+      {title:"向いている職種",body:"マーケター、クリエイティブディレクター、新規事業担当、商品企画、PRプランナー"},
+      {title:"面接での一言",body:"「常に新しい視点で考え、既存の枠を超えた提案をすることが得意です」"}
+    ]
+  },
+  "実行型マネージャー":{
+    keys:["exec","stable","salary","follow"],
+    desc:"計画を立て、確実に実行する推進力が強みです。リスク管理が得意で安定した成果を出し続けられます。プロジェクト管理・オペレーション・管理職向きの資質があり、「やり遂げた達成感」が原動力になるタイプです。",
+    tags:["実行力","計画性","安定志向","PM・管理職向き"],
+    bars:[{label:"対人力",v:65},{label:"論理力",v:75},{label:"創造力",v:55},{label:"実行力",v:93}],
+    advice:[
+      {title:"自己PRのポイント",body:"「スケジュール管理で成果を出した実績」「チームをまとめてプロジェクトを完遂した経験」を語りましょう。"},
+      {title:"向いている職種",body:"プロジェクトマネージャー、営業管理職、オペレーションマネージャー、総務・管理部門"},
+      {title:"面接での一言",body:"「目標から逆算して計画を立て、確実にやり遂げることが強みです」"}
+    ]
+  }
+};
+
+const app=document.getElementById("app");
+const ctaBlock=document.getElementById("cta-block");
+let answers={},current=0;
+
+function calcType(){
+  const cnt={people:0,logical:0,creative:0,exec:0,help:0,growth:0,stable:0,achieve:0,env:0,content:0,salary:0,future:0,team:0,solo:0,follow:0,lead:0};
+  Object.values(answers).forEach(v=>{if(cnt[v]!==undefined)cnt[v]++});
+  let best=null,bestScore=-1;
+  Object.entries(TYPES).forEach(([name,t])=>{
+    const s=t.keys.reduce((a,k)=>a+(cnt[k]||0),0);
+    if(s>bestScore){bestScore=s;best=name;}
+  });
+  return best||"人あたり型リーダー";
+}
+
+function renderQ(){
+  ctaBlock.style.display="none";
+  const q=qs[current];
+  const pct=Math.round((current/qs.length)*100);
+  const selected=answers[q.id];
+  app.innerHTML=`
+    <div class="progress-header">
+      <span class="progress-label">${CAT_LABELS[q.cat]}</span>
+      <span class="progress-count">${current+1} / ${qs.length}</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <p class="q-category">${CAT_LABELS[q.cat]}</p>
+    <p class="q-text">${q.text}</p>
+    <div class="choices">
+      ${q.choices.map(c=>`
+        <button class="choice${selected===c.v?' selected':''}" onclick="pick('${q.id}','${c.v}',this)">${c.label}</button>
+      `).join('')}
+    </div>
+    <div class="nav">
+      <button class="btn" onclick="prev()" ${current===0?'disabled':''}>← 戻る</button>
+      <button class="btn btn-primary" id="next-btn" onclick="next()" ${!selected?'disabled':''}>
+        ${current===qs.length-1?'診断結果を見る':'次へ →'}
+      </button>
+    </div>
+  `;
+}
+
+function renderResult(){
+  const type=calcType();
+  const t=TYPES[type];
+  ctaBlock.style.display="block";
+  app.innerHTML=`
+    <div class="progress-header">
+      <span class="progress-label">診断完了</span>
+      <span class="progress-count">8 / 8</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    <p class="result-eyebrow">あなたのタイプ</p>
+    <p class="result-type">${type}</p>
+    <p class="result-desc">${t.desc}</p>
+    <div class="tags">${t.tags.map(tag=>`<span class="tag">${tag}</span>`).join('')}</div>
+
+    <p class="section-label">強み分布</p>
+    ${t.bars.map(b=>`
+      <div class="bar-row">
+        <span class="bar-label">${b.label}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:0%" data-val="${b.v}"></div></div>
+        <span class="bar-pct">${b.v}%</span>
+      </div>`).join('')}
+
+    <hr class="divider">
+    <p class="section-label">転職活動へのアドバイス</p>
+    <div>
+      ${t.advice.map(a=>`
+        <div class="advice-item">
+          <p class="advice-title">${a.title}</p>
+          <p class="advice-body">${a.body}</p>
+        </div>`).join('')}
+    </div>
+    <hr class="divider">
+    <button class="btn-outline" onclick="restart()">もう一度診断する</button>
+  `;
+  setTimeout(()=>{
+    document.querySelectorAll('.bar-fill').forEach(el=>{
+      el.style.width=el.dataset.val+'%';
+    });
+  },150);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function pick(id,v,el){
+  answers[id]=v;
+  document.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('next-btn').disabled=false;
+}
+function next(){
+  if(!answers[qs[current].id])return;
+  current++;
+  if(current>=qs.length)renderResult();
+  else renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function prev(){
+  if(current>0){current--;renderQ();}
+}
+function restart(){
+  answers={};current=0;
+  ctaBlock.style.display="none";
+  renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderQ();
+</script>
+</body>
+</html>
